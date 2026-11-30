@@ -12,15 +12,15 @@
 
 ## 遊び方(Mac)
 
-1. [Releases](https://github.com/windscale777/grayline/releases/latest) から `GRAYLINE-mac-<版>.zip` をダウンロードして広げ、`GRAYLINE` フォルダをデスクトップなどに置く
-2. はじめて開く前に 1 度だけ、ターミナルで次の 2 行を打つ(Apple の有料の署名をしていないため。しないと「壊れているため開けません」と出る)
+1. [Releases](https://github.com/windscale777/grayline/releases/latest) から `GRAYLINE-mac-<版>.zip` をダウンロードして広げる(`GRAYLINE` フォルダはダウンロードに置いたままでも、デスクトップなどに移してもよい)
+2. はじめて開く前に 1 度だけ、ターミナルに次の 1 行をコピーして貼りつけ、Enter(Apple の有料の署名をしていないため。しないと「壊れているため開けません」と出る)。Grayline.app を探して準備し、ゲームを開く
 
 ```
-xattr -cr ~/Desktop/GRAYLINE/Grayline.app
-codesign --force --deep --sign - ~/Desktop/GRAYLINE/Grayline.app
+APP=$(find ~/Desktop ~/Downloads ~/Documents ~/Applications /Applications -maxdepth 4 -name Grayline.app -type d -prune 2>/dev/null | head -n 1); if [ -n "$APP" ]; then echo "$APP"; xattr -cr "$APP" && codesign --force --deep --sign - "$APP" && open "$APP"; else echo "Grayline.app が見つからない"; fi
 ```
 
-3. `Grayline.app` を開く(Intel・Apple シリコンのどちらでも動く)
+   見つからないと出たときは「xattr -cr 」(最後に空白)と打ち、Grayline.app をターミナルの窓へドラッグして Enter。次に「codesign --force --deep --sign - 」と打ち、もう一度ドラッグして Enter
+3. 次からは `Grayline.app` を開くだけ(Intel・Apple シリコンのどちらでも動く)
 
 新しい版が出ると、開いたときに自動で入れかわります(セーブはそのまま)。Windows と Mac は同じ版なら、いっしょに出撃できます。
 
